@@ -2,8 +2,9 @@ name: Nightly market data
 
 on:
   schedule:
-    # 22:30 UTC, Monday–Friday: after the 16:00 New York close (summer and winter time)
-    - cron: "30 22 * * 1-5"
+    # 23:17 UTC, Monday–Friday: after the 16:00 New York close. GitHub may start it late;
+    # the morning dashboard refresh runs scripts/ensure_fresh.py, which starts it itself if needed.
+    - cron: "17 23 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
